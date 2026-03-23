@@ -1,0 +1,121 @@
+<div class="pt-20 ml-64 p-6 min-h-screen bg-gradient-to-br from-blue-100 to-white">
+
+  <!-- TITLE -->
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">
+    🧾 Bookings
+  </h1>
+
+  <!-- ADD BOOKING -->
+  <div class="bg-white p-6 rounded-xl shadow mb-8">
+
+    <h2 class="text-lg font-semibold mb-4">
+      Add Booking
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+      <input
+        [(ngModel)]="title"
+        placeholder="Booking Name"
+        class="border p-2 rounded-lg"
+      />
+
+      <select
+        [(ngModel)]="type"
+        class="border p-2 rounded-lg">
+
+        <option value="">Select Type</option>
+        <option>Flight</option>
+        <option>Hotel</option>
+        <option>Bus</option>
+
+      </select>
+
+      <input
+        type="date"
+        [(ngModel)]="date"
+        class="border p-2 rounded-lg"
+      />
+
+      <select [(ngModel)]="selectedTripId" class="border p-2 rounded-lg">
+  <option value="">Select Trip</option>
+  <option *ngFor="let t of trips" [value]="t.id">
+    {{t.title}}
+  </option>
+</select>
+
+    </div>
+
+    <button
+      (click)="addBooking()"
+      class="mt-4 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600">
+      Add Booking
+    </button>
+
+  </div>
+
+  <!-- TOTAL -->
+  <p class="text-sm text-gray-600 mb-4">
+    Total Bookings: {{bookings.length}}
+  </p>
+
+  <!-- LIST -->
+  <div *ngIf="bookings.length > 0; else empty"
+       class="grid md:grid-cols-3 gap-6">
+
+    <div *ngFor="let b of bookings"
+         class="bg-white p-5 rounded-xl shadow hover:shadow-xl transition">
+
+      <h3 class="text-lg font-bold text-gray-800">
+        {{b.title}}
+      </h3>
+
+      <p class="text-gray-500">
+        {{b.type}}
+      </p>
+
+      <p class="text-sm text-gray-400 mt-1">
+        📅 {{b.date}}
+      </p>
+
+      <!-- STATUS -->
+      <span
+        class="inline-block mt-3 px-3 py-1 rounded-full text-sm"
+        [ngClass]="{
+          'bg-green-100 text-green-600': b.status==='Confirmed',
+          'bg-yellow-100 text-yellow-600': b.status==='Pending'
+        }">
+
+        {{b.status}}
+
+      </span>
+
+      <!-- ACTIONS -->
+      <div class="flex gap-2 mt-4">
+
+        <button
+          (click)="toggleStatus(b)"
+          class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">
+          Toggle
+        </button>
+
+        <button
+          (click)="deleteBooking(b.id)"
+          class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- EMPTY -->
+  <ng-template #empty>
+    <div class="text-center text-gray-500 py-10">
+      🚫 No bookings yet
+    </div>
+  </ng-template>
+
+</div>

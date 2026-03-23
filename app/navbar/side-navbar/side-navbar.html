@@ -1,0 +1,33 @@
+<div class="fixed top-16 left-0 w-64 h-full bg-white shadow-lg p-6">
+
+  
+  <nav class="space-y-2">
+
+    <a routerLink="/dashboard"
+       routerLinkActive="bg-blue-500 text-white"
+       [routerLinkActiveOptions]="{ exact: true }"
+       class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+       Dashboard
+    </a>
+
+    <a routerLink="/trips"
+       routerLinkActive="bg-blue-500 text-white"
+       class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+       Trips
+    </a>
+
+    <a routerLink="/expenses"
+       routerLinkActive="bg-blue-500 text-white"
+       class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+       Expenses
+    </a>
+
+    <a routerLink="/bookings"
+       routerLinkActive="bg-blue-500 text-white"
+       class="block px-4 py-2 rounded-lg hover:bg-gray-100">
+       Bookings
+    </a>
+
+  </nav>
+
+</div>

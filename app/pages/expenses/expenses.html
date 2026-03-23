@@ -1,0 +1,103 @@
+<app-side-navbar></app-side-navbar>
+<app-navbar></app-navbar>
+<div class="pt-20 ml-64 p-6 min-h-screen bg-gradient-to-br from-blue-100 to-white">
+
+  <!-- TITLE -->
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">
+    💰 Expenses
+  </h1>
+
+  <!-- ADD EXPENSE -->
+  <div class="bg-white p-6 rounded-xl shadow mb-8">
+
+    <h2 class="text-lg font-semibold mb-4">
+      Add Expense
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+      <input
+        [(ngModel)]="name"
+        placeholder="Expense Name"
+        class="border p-2 rounded-lg"
+      />
+
+      <input
+        [(ngModel)]="amount"
+        type="number"
+        placeholder="Amount"
+        class="border p-2 rounded-lg"
+      />
+
+      <input
+        [(ngModel)]="category"
+        placeholder="Category (Food, Travel...)"
+        class="border p-2 rounded-lg"
+      />
+
+      <select [(ngModel)]="selectedTripId" class="border p-2 rounded-lg">
+        <option value="">Select Trip</option>
+        <option *ngFor="let t of trips" [value]="t.id">
+          {{t.title}}
+        </option>
+      </select>
+
+    </div>
+
+    <button
+      (click)="addExpense()"
+      class="mt-4 bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600">
+      Add Expense
+    </button>
+
+  </div>
+
+  <!-- TOTAL -->
+  <div class="bg-white p-4 rounded-xl shadow mb-6">
+
+    <p class="text-gray-500">Total Expenses</p>
+
+    <h2 class="text-2xl font-bold text-green-600">
+      ₹{{total}}
+    </h2>
+
+  </div>
+
+  <!-- LIST -->
+  <div *ngIf="expenses.length > 0; else empty"
+       class="grid md:grid-cols-3 gap-6">
+
+    <div *ngFor="let e of expenses"
+         class="bg-white p-5 rounded-xl shadow hover:shadow-xl transition">
+
+      <h3 class="text-lg font-bold text-gray-800">
+        {{e.name}}
+      </h3>
+
+      <p class="text-gray-500">
+        {{e.category}}
+      </p>
+
+      <p class="text-green-600 font-semibold mt-2">
+        ₹{{e.amount}}
+      </p>
+
+      <!-- ACTION -->
+      <button
+        (click)="deleteExpense(e.id)"
+        class="mt-4 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- EMPTY -->
+  <ng-template #empty>
+    <div class="text-center text-gray-500 py-10">
+      🚫 No expenses added yet
+    </div>
+  </ng-template>
+
+</div>
